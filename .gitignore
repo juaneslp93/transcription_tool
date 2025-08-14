@@ -1,0 +1,17 @@
+*.log
+*.env
+**/dist/
+**/build/
+**/node_modules/
+**/tmp/
+**/venv/
+*.swp
+*.swo
+**.DS_Store
+**/coverage/
+#**/test/
+#**/docs/
+*.pyc
+*.egg-info
+*.pytest_cache
+*.ipynb_checkpoints

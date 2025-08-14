@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/transcriptions.db:/app/transcriptions.db
+    ports:
+      - "8000:8000"
+    environment:
+      - WHISPER_CPP_BIN=/usr/local/bin/whisper.cpp
+      - WHISPER_MODEL=/models/ggml-model.bin
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    restart: unless-stopped
